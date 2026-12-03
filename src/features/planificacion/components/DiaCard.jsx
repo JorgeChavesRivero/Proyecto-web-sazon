@@ -1,3 +1,5 @@
+import RecetaSlot from './RecetaSlot';
+
 export default function DiaCard({ nombre, corto, comidas }) {
   return (
     <article className="planificador-dia-card" aria-label={nombre}>
@@ -6,7 +8,7 @@ export default function DiaCard({ nombre, corto, comidas }) {
       </h3>
       <ul className="planificador-dia-card__comidas">
         {comidas.map((comida) => (
-          <li key={comida.clave}>{comida.nombre}</li>
+          <RecetaSlot key={comida.clave} tiempo={comida.nombre} receta={comida.receta} />
         ))}
       </ul>
     </article>
