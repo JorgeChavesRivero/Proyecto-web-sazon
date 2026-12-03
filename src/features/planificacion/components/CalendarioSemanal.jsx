@@ -3,7 +3,7 @@ import DiaCard from './DiaCard';
 import PanelRecetas from './PanelRecetas';
 import ResumenPlan from './ResumenPlan';
 
-export default function CalendarioSemanal({ plan, dias, recetas, onAgregar, onQuitar, onVaciar }) {
+export default function CalendarioSemanal({ plan, dias, recetas, onAgregar, onQuitar, onVaciar, onCrear }) {
   const [destino, setDestino] = useState(null);
 
   const elegirReceta = (idReceta) => {
@@ -15,9 +15,14 @@ export default function CalendarioSemanal({ plan, dias, recetas, onAgregar, onQu
     <section className="planificador-bloque" aria-labelledby="calendario-titulo">
       <header className="planificador-encabezado">
         <h2 id="calendario-titulo">Semana {plan.semana}: {plan.nombre}</h2>
-        <button type="button" className="planificador-btn planificador-btn--secundario" onClick={onVaciar}>
-          Vaciar semana
-        </button>
+        <div className="planificador-acciones">
+          <button type="button" className="planificador-btn" onClick={onCrear}>
+            Crear plan semanal
+          </button>
+          <button type="button" className="planificador-btn planificador-btn--secundario" onClick={onVaciar}>
+            Vaciar semana
+          </button>
+        </div>
       </header>
       <ResumenPlan dias={dias} />
       <div className="planificador-workspace">

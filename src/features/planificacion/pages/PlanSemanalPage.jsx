@@ -26,14 +26,20 @@ export default function PlanSemanalPage() {
   return (
     <div className="planificador-bloque">
       <PestanasPlanificador activa={vista} onCambiar={setVista} />
-      <button type="button" className="planificador-btn" onClick={() => setModalAbierto(true)}>
-        Crear plan semanal
-      </button>
       <EstadoCarga cargando={cargando} error={error} />
       {errorAccion && <p role="alert" className="planificador-estado--error">{errorAccion}</p>}
 
       {plan && vista === 'calendario' && (
-        <CalendarioSemanal key={plan.id} plan={plan} dias={dias} recetas={recetas} onAgregar={agregar} onQuitar={quitar} onVaciar={vaciar} />
+        <CalendarioSemanal
+          key={plan.id}
+          plan={plan}
+          dias={dias}
+          recetas={recetas}
+          onAgregar={agregar}
+          onQuitar={quitar}
+          onVaciar={vaciar}
+          onCrear={() => setModalAbierto(true)}
+        />
       )}
       {plan && vista === 'cronograma' && <CronogramaDiario dias={dias} />}
       {plan && vista === 'balance' && <BalanceNutricional dias={dias} />}
