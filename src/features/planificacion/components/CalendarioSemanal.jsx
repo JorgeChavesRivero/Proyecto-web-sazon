@@ -1,19 +1,32 @@
+import { useState } from 'react';
 import DiaCard from './DiaCard';
-import '../styles/Planificador.css';
+import PanelRecetas from './PanelRecetas';
+import ResumenPlan from './ResumenPlan';
 
-export default function CalendarioSemanal({ semana, dias }) {
+export default function CalendarioSemanal({ plan, dias, recetas, onAgregar, onQuitar, onVaciar }) {
+  const [destino, setDestino] = useState(null);
+
+  const elegirReceta = (idReceta) => {
+    onAgregar({ dia: destino.dia, tiempoComida: destino.tiempoComida, idReceta });
+    setDestino(null);
+  };
+
   return (
-    <section className="planificador-calendario" aria-labelledby="planificador-titulo">
-      <h2 id="planificador-titulo">Semana {semana}</h2>
-      <div className="planificador-calendario__grid">
-        {dias.map((dia) => (
-          <DiaCard
-            key={dia.clave}
-            nombre={dia.nombre}
-            corto={dia.corto}
-            comidas={dia.comidas}
-          />
-        ))}
+    <section className="planificador-bloque" aria-labelledby="calendario-titulo">
+      <header className="planificador-encabezado">
+        <h2 id="calendario-titulo">Semana {plan.semana}: {plan.nombre}</h2>
+        <button type="button" className="planificador-btn planificador-btn--secundario" onClick={onVaciar}>
+          Vaciar semana
+        </button>
+      </header>
+      <ResumenPlan dias={dias} />
+      <div className="planificador-workspace">
+        <div className="planificador-calendario__grid">
+          {dias.map((dia) => (
+            <DiaCard key={dia.clave} dia={dia} onSeleccionar={setDestino} onQuitar={onQuitar} />
+          ))}
+        </div>
+        <PanelRecetas recetas={recetas} destino={destino} onElegir={elegirReceta} />
       </div>
     </section>
   );
