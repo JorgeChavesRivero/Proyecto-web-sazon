@@ -1,35 +1,16 @@
 const asignar = (dia, tiempoComida, idReceta) => ({ dia, tiempoComida, idReceta });
+const plan = (id, semana, nombre, asignaciones) => ({ id, semana, nombre, asignaciones });
 
 export const menus = [
-  {
-    id: 1,
-    semana: 34,
-    asignaciones: [
-      asignar('lunes', 'almuerzo', 1),
-      asignar('martes', 'almuerzo', 2),
-      asignar('miercoles', 'cena', 3),
-      asignar('jueves', 'desayuno', 4),
-      asignar('viernes', 'almuerzo', 5),
-    ],
-  },
-  {
-    id: 2,
-    semana: 35,
-    asignaciones: [asignar('lunes', 'desayuno', 6), asignar('jueves', 'cena', 3)],
-  },
-  {
-    id: 3,
-    semana: 36,
-    asignaciones: [asignar('martes', 'almuerzo', 5), asignar('sabado', 'cena', 1)],
-  },
-  {
-    id: 4,
-    semana: 37,
-    asignaciones: [asignar('miercoles', 'desayuno', 4), asignar('domingo', 'almuerzo', 2)],
-  },
-  {
-    id: 5,
-    semana: 38,
-    asignaciones: [asignar('viernes', 'cena', 6)],
-  },
+  plan(1, 34, 'Semana Principal', [
+    asignar('lunes', 'almuerzo', 1),
+    asignar('martes', 'almuerzo', 2),
+    asignar('miercoles', 'cena', 3),
+    asignar('jueves', 'desayuno', 4),
+    asignar('viernes', 'almuerzo', 5),
+  ]),
+  plan(2, 35, 'Semana Fitness', [asignar('martes', 'almuerzo', 8), asignar('miercoles', 'merienda', 9)]),
+  plan(3, 36, 'Semana Familiar', [asignar('martes', 'almuerzo', 5), asignar('sabado', 'cena', 1)]),
+  plan(4, 37, 'Semana Rápida', [asignar('miercoles', 'desayuno', 4), asignar('domingo', 'almuerzo', 2)]),
+  plan(5, 38, 'Semana Antojos', [asignar('viernes', 'cena', 6)]),
 ];
