@@ -1,4 +1,4 @@
-import { menus } from '../data/menus';
+﻿import { menus } from '../data/menus';
 import { recetas } from '../data/recetas';
 
 const LATENCIA_MS = 300;
