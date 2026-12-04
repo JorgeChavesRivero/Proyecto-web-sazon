@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { useRecompensas } from '../hooks/useRecompensas';
+import { useCanje } from '../hooks/useCanje';
 import RecompensaCard from './RecompensaCard';
 import styles from './CatalogoRecompensas.module.css';
 
@@ -6,7 +8,11 @@ const SALDO_INICIAL = 500;
 
 function CatalogoRecompensas() {
   const { recompensas, cargando, error } = useRecompensas();
-  const saldo = SALDO_INICIAL;
+  const [saldo, setSaldo] = useState(SALDO_INICIAL);
+
+  const { canjear, procesandoId, mensaje } = useCanje({
+    onCanjeExitoso: (puntos) => setSaldo((saldoActual) => saldoActual - puntos),
+  });
 
   if (cargando) {
     return (
@@ -30,9 +36,22 @@ function CatalogoRecompensas() {
       <p>
         Tu saldo: <strong>{saldo.toLocaleString('es-CO')} puntos</strong>
       </p>
+
+      {mensaje && (
+        <p role="alert" className={styles[`mercadeo-mensaje-${mensaje.tipo}`]}>
+          {mensaje.texto}
+        </p>
+      )}
+
       <div className={styles['mercadeo-catalogo-grid']}>
         {recompensas.map((recompensa) => (
-          <RecompensaCard key={recompensa.id} recompensa={recompensa} saldo={saldo} />
+          <RecompensaCard
+            key={recompensa.id}
+            recompensa={recompensa}
+            saldo={saldo}
+            onCanjear={canjear}
+            procesandoId={procesandoId}
+          />
         ))}
       </div>
     </section>
