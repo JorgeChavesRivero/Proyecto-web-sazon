@@ -1,4 +1,4 @@
-import RecetaSlot from './RecetaSlot';
+import RecetaSlot from '@/features/planificacion/components/RecetaSlot';
 
 export default function DiaCard({ dia, onSeleccionar, onQuitar }) {
   const llenos = dia.comidas.filter((comida) => comida.recetas.length > 0).length;
