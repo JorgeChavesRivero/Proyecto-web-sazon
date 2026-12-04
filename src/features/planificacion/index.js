@@ -1,2 +1,2 @@
-export { default as PlanSemanalPage } from './pages/PlanSemanalPage';
-export { planServicio } from './services/planServicio';
+export { default as PlanSemanalPage } from '@/features/planificacion/pages/PlanSemanalPage';
+export { planServicio } from '@/features/planificacion/services/planServicio';
