@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { filtrarRecetas } from '../utils/planUtils';
+import { filtrarRecetas } from '@/features/planificacion/utils/planUtils';
 
 export default function PanelRecetas({ recetas, destino, onElegir }) {
   const [busqueda, setBusqueda] = useState('');
