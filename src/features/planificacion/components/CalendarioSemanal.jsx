@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import DiaCard from './DiaCard';
-import PanelRecetas from './PanelRecetas';
-import ResumenPlan from './ResumenPlan';
+import DiaCard from '@/features/planificacion/components/DiaCard';
+import PanelRecetas from '@/features/planificacion/components/PanelRecetas';
+import ResumenPlan from '@/features/planificacion/components/ResumenPlan';
 
 export default function CalendarioSemanal({ plan, dias, recetas, onAgregar, onQuitar, onVaciar, onCrear }) {
   const [destino, setDestino] = useState(null);
