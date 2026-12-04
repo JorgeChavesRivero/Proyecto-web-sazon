@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useTeclaEscape } from '../hooks/useTeclaEscape';
-import { planServicio } from '../services/planServicio';
+import { useTeclaEscape } from '@/features/planificacion/hooks/useTeclaEscape';
+import { planServicio } from '@/features/planificacion/services/planServicio';
 
 export default function NuevoPlanModal({ onCerrar, onCreado }) {
   const [datos, setDatos] = useState({ nombre: '', semana: '' });
