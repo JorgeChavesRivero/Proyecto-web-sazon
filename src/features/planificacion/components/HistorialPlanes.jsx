@@ -1,4 +1,4 @@
-import { useListaPlanes } from '../hooks/useListaPlanes';
+import { useListaPlanes } from '@/features/planificacion/hooks/useListaPlanes';
 
 export default function HistorialPlanes({ semanaActiva, onCargar }) {
   const { planes, error } = useListaPlanes();
