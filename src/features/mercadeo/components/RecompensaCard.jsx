@@ -1,9 +1,11 @@
 import { tieneSaldoSuficiente } from '../utils/tieneSaldoSuficiente';
 import styles from './RecompensaCard.module.css';
 
-function RecompensaCard({ recompensa, saldo }) {
+function RecompensaCard({ recompensa, saldo, onCanjear, procesandoId }) {
   const { nombre, descripcion, costoPuntos, imagen } = recompensa;
   const puedeCanjear = tieneSaldoSuficiente(saldo, costoPuntos);
+  const ocupado = procesandoId !== null;
+  const canjeandoEste = procesandoId === recompensa.id;
 
   return (
     <article className={styles['mercadeo-recompensa-card']}>
@@ -22,14 +24,15 @@ function RecompensaCard({ recompensa, saldo }) {
 
         <button
           type="button"
-          disabled={!puedeCanjear}
+          disabled={!puedeCanjear || ocupado}
+          onClick={() => onCanjear(recompensa)}
           className={
             puedeCanjear
               ? styles['mercadeo-btn-canjeable']
               : styles['mercadeo-btn-bloqueado']
           }
         >
-          Canjear
+          {canjeandoEste ? 'Procesando…' : 'Canjear'}
         </button>
 
         {!puedeCanjear && (
