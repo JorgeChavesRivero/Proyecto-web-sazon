@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import BalanceNutricional from '../components/BalanceNutricional';
-import CalendarioSemanal from '../components/CalendarioSemanal';
-import CronogramaDiario from '../components/CronogramaDiario';
-import EstadoCarga from '../components/EstadoCarga';
-import HistorialPlanes from '../components/HistorialPlanes';
-import NuevoPlanModal from '../components/NuevoPlanModal';
-import PestanasPlanificador from '../components/PestanasPlanificador';
-import { usePlanSemanal } from '../hooks/usePlanSemanal';
-import '../styles/Planificador.css';
+import BalanceNutricional from '@/features/planificacion/components/BalanceNutricional';
+import CalendarioSemanal from '@/features/planificacion/components/CalendarioSemanal';
+import CronogramaDiario from '@/features/planificacion/components/CronogramaDiario';
+import EstadoCarga from '@/features/planificacion/components/EstadoCarga';
+import HistorialPlanes from '@/features/planificacion/components/HistorialPlanes';
+import NuevoPlanModal from '@/features/planificacion/components/NuevoPlanModal';
+import PestanasPlanificador from '@/features/planificacion/components/PestanasPlanificador';
+import { usePlanSemanal } from '@/features/planificacion/hooks/usePlanSemanal';
+import '@/features/planificacion/styles/Planificador.css';
 
 export default function PlanSemanalPage() {
   const { semana: semanaUrl = 34 } = useParams();
