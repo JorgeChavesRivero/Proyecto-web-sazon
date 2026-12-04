@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { planServicio } from '../services/planServicio';
-import { organizarSemana } from '../utils/planUtils';
+import { planServicio } from '@/features/planificacion/services/planServicio';
+import { organizarSemana } from '@/features/planificacion/utils/planUtils';
 
 export function usePlanSemanal(semana) {
   const [resultado, setResultado] = useState({ semana: null, plan: null, recetas: [], error: null });
