@@ -1,0 +1,34 @@
+.mercadeo-recompensa-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-text-muted) 30%, transparent);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.mercadeo-recompensa-imagen {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.mercadeo-recompensa-cuerpo {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.mercadeo-recompensa-titulo,
+.mercadeo-recompensa-descripcion,
+.mercadeo-recompensa-costo {
+  margin: 0;
+}
+
+.mercadeo-recompensa-descripcion {
+  color: var(--color-text-muted);
+}
+
+.mercadeo-recompensa-costo {
+  font-weight: 700;
+}
