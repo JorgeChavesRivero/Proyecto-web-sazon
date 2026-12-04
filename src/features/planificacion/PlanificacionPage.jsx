@@ -1,5 +1,5 @@
-import PlanSemanalPage from './pages/PlanSemanalPage';
-import styles from './PlanificacionPage.module.css';
+import PlanSemanalPage from '@/features/planificacion/pages/PlanSemanalPage';
+import styles from '@/features/planificacion/PlanificacionPage.module.css';
 
 function PlanificacionPage() {
   return (
