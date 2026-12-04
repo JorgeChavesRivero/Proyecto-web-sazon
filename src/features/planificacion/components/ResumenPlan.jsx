@@ -1,4 +1,4 @@
-import { calcularResumen } from '../utils/planUtils';
+import { calcularResumen } from '@/features/planificacion/utils/planUtils';
 
 export default function ResumenPlan({ dias }) {
   const { totalRecetas, bloquesLlenos, totalBloques, minutos } = calcularResumen(dias);
