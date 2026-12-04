@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { planServicio } from '../services/planServicio';
+import { planServicio } from '@/features/planificacion/services/planServicio';
 
 export function useListaPlanes() {
   const [planes, setPlanes] = useState([]);
