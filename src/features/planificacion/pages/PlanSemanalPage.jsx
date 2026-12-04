@@ -7,6 +7,7 @@ import EstadoCarga from '@/features/planificacion/components/EstadoCarga';
 import HistorialPlanes from '@/features/planificacion/components/HistorialPlanes';
 import NuevoPlanModal from '@/features/planificacion/components/NuevoPlanModal';
 import PestanasPlanificador from '@/features/planificacion/components/PestanasPlanificador';
+import ListaMercado from '@/features/planificacion/components/ListaMercado';
 import { usePlanSemanal } from '@/features/planificacion/hooks/usePlanSemanal';
 import '@/features/planificacion/styles/Planificador.css';
 
@@ -44,6 +45,7 @@ export default function PlanSemanalPage() {
       {plan && vista === 'cronograma' && <CronogramaDiario dias={dias} />}
       {plan && vista === 'balance' && <BalanceNutricional dias={dias} />}
       {vista === 'historial' && <HistorialPlanes semanaActiva={semana} onCargar={abrirSemana} />}
+      {plan && vista === 'mercado' && <ListaMercado idPlan={plan.id} />}
 
       {modalAbierto && (
         <NuevoPlanModal

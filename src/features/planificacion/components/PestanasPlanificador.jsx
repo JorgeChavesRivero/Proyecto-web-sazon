@@ -3,6 +3,7 @@ const PESTANAS = [
   { id: 'cronograma', texto: 'Cronograma diario' },
   { id: 'balance', texto: 'Balance nutricional' },
   { id: 'historial', texto: 'Plantillas y menús' },
+  { id: 'mercado', texto: 'Lista de mercado' },
 ];
 
 export default function PestanasPlanificador({ activa, onCambiar }) {
