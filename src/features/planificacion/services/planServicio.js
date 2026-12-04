@@ -1,5 +1,5 @@
-﻿import { menus } from '../data/menus';
-import { recetas } from '../data/recetas';
+﻿import { menus } from '@/features/planificacion/data/menus';
+import { recetas } from '@/features/planificacion/data/recetas';
 
 const LATENCIA_MS = 300;
 let planes = structuredClone(menus);
