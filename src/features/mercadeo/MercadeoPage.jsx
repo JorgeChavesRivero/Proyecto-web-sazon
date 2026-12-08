@@ -57,7 +57,7 @@ function MercadeoPage() {
       />
       <CuponValidador onResultadoValidacion={setEstadoValidacion} />
     </section>
-  )
+  );
 }
 
-export default MercadeoPage
+export default MercadeoPage;
