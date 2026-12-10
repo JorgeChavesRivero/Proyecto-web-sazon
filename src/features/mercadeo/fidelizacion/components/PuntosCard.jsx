@@ -1,44 +1,63 @@
-import { usePuntosUsuario } from '../hooks/usePuntosUsuario.jsx';
-import BarraProgreso from './BarraProgreso';
+import { usePuntosUsuario } from '../hooks/UsePuntosUsuario.jsx';
+import BarraProgreso from './BarraProgreso.jsx';
 
 export default function PuntosCard() {
   const { puntos, nivel, puntosSiguienteNivel } = usePuntosUsuario();
+  const puntosFaltantes = Math.max(puntosSiguienteNivel - puntos, 0);
 
   return (
-    <div style={{ 
-      backgroundColor: '#ffffff', 
-      padding: '24px', 
-      borderRadius: '16px', 
-      boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01)', 
-      width: '100%',
-      maxWidth: '340px',
-      fontFamily: 'system-ui, -apple-system, sans-serif',
-      border: '1px solid #f0f0f0'
-    }}>
-      
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-        <span style={{ color: '#4b5563', fontSize: '15px', fontWeight: '500' }}>Mis puntos</span>
-        <span style={{ 
-          backgroundColor: '#65a30d', 
-          color: 'white', 
-          padding: '6px 14px', 
-          borderRadius: '24px', 
-          fontWeight: '600', 
-          fontSize: '13px',
-          letterSpacing: '0.5px'
-        }}>
+    <div
+      style={{
+        backgroundColor: '#ffffff',
+        padding: '20px',
+        borderRadius: '12px',
+        boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)',
+        width: '100%',
+        maxWidth: '320px',
+        fontFamily: 'Inter, sans-serif',
+        border: '1px solid #E0E0D5',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: '12px',
+        }}
+      >
+        <span style={{ color: '#3F4040', fontSize: '14px', fontWeight: '500' }}>
+          Mis puntos
+        </span>
+        <span
+          style={{
+            backgroundColor: '#215E33',
+            color: '#ffffff',
+            padding: '4px 12px',
+            borderRadius: '20px',
+            fontWeight: 'bold',
+            fontSize: '12px',
+          }}
+        >
           Nivel {nivel}
         </span>
       </div>
-      
-      <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#111827', margin: '0 0 20px 0', letterSpacing: '-1px' }}>
+
+      <h2
+        style={{
+          fontSize: '32px',
+          fontWeight: 'bold',
+          color: '#2A1665',
+          margin: '0 0 16px 0',
+        }}
+      >
         {puntos.toLocaleString('es-ES')}
       </h2>
 
       <BarraProgreso actual={puntos} meta={puntosSiguienteNivel} />
-      
-      <p style={{ fontSize: '13px', color: '#6b7280', margin: 0, fontWeight: '500' }}>
-        Te faltan <strong style={{ color: '#111827' }}>{puntosSiguienteNivel - puntos}</strong> puntos para el siguiente nivel
+
+      <p style={{ fontSize: '12px', color: '#3F4040', marginTop: '8px', marginBottom: 0 }}>
+        {puntosFaltantes} puntos para el siguiente nivel
       </p>
     </div>
   );

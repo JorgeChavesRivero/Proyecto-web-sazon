@@ -1,7 +1,8 @@
 import { useState } from 'react'
 
 // ===== IMPORTS · Bloque 1: Mis puntos (Andrés Felipe) =====
-import PuntosCard from './fidelizacion/components/PuntosCard'
+import { FidelizacionProvider } from './fidelizacion/hooks/UsePuntosUsuario.jsx';
+import PuntosCard from './fidelizacion/components/PuntosCard.jsx';
 
 // ===== IMPORTS · Bloque 2: Campañas (Jorge Chaves) =====
 import { CampanasLista } from '@/features/mercadeo/campana'
@@ -36,7 +37,9 @@ function MercadeoPage() {
       </header>
 
       {/* ===== BLOQUE 1: Mis puntos (Andrés Felipe) ===== */}
-      <PuntosCard />
+      <FidelizacionProvider>
+        <PuntosCard />
+      </FidelizacionProvider>
 
       {/* ===== BLOQUE 2: Campañas (Jorge Chaves) ===== */}
       <CampanasLista />
