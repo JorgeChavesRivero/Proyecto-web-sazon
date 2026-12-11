@@ -1,16 +1,24 @@
-.module {
+.page {
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--space-md);
+  max-width: 1300px;
+  width: 100%;
 }
 
-.module p {
+.header {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.header p,
+.page p {
   color: var(--color-text-muted);
 }
 
-.placeholderCard {
-  margin-top: var(--space-sm);
-  background: var(--color-surface);
-  border: 1px dashed color-mix(in srgb, var(--color-text-muted) 45%, transparent);
-  border-radius: var(--radius-md);
-  padding: var(--space-lg);
+.header .kicker {
+  color: var(--color-primary-light);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
 }
