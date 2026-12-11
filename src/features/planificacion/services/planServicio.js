@@ -1,11 +1,13 @@
 ﻿import { menus } from '@/features/planificacion/data/menus';
 import { recetas } from '@/features/planificacion/data/recetas';
+import { listaMercadoInicial } from '@/features/planificacion/data/listaMercado';
+import { SIMULATED_LATENCY_MS } from '@/core/api/api.config';
 
-const LATENCIA_MS = 300;
 let planes = structuredClone(menus);
+let listaMercado = structuredClone(listaMercadoInicial);
 
 const responder = (datos) =>
-  new Promise((resolve) => setTimeout(() => resolve(structuredClone(datos)), LATENCIA_MS));
+  new Promise((resolve) => setTimeout(() => resolve(structuredClone(datos)), SIMULATED_LATENCY_MS));
 
 const buscarPlan = (semana) => {
   const plan = planes.find((item) => item.semana === Number(semana));
@@ -61,5 +63,23 @@ export const planServicio = {
     const nuevo = { id, semana: numero, nombre: nombreLimpio, asignaciones: [] };
     planes = [...planes, nuevo];
     return responder(nuevo);
+  },
+
+  async obtenerListaMercado() {
+    return responder(listaMercado);
+  },
+
+  async marcarItemComprado(idItem, estado) {
+    if (typeof estado !== 'boolean') {
+      throw new Error('El estado de compra debe ser verdadero o falso.');
+    }
+    if (!listaMercado.some((item) => item.id === idItem)) {
+      throw new Error(`No existe el ítem ${idItem} en la lista de mercado.`);
+    }
+
+    listaMercado = listaMercado.map((item) =>
+      item.id === idItem ? { ...item, comprado: estado } : item,
+    );
+    return responder(listaMercado.find((item) => item.id === idItem));
   },
 };
