@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { mercadeoService } from '../../services/mercadeoService'
+import { mercadeoService } from '../services/mercadeoService'
 import styles from './CuponActivoCard.module.css'
 
 export default function CuponActivoCard({ cuponExterno, estadoValidacion }) {

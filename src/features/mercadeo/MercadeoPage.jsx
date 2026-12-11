@@ -1,8 +1,8 @@
-import { useState } from 'react'
-import CuponActivoCard from './components/CuponActivoCard/CuponActivoCard'
-import CuponFormulario from './components/CuponFormulario/CuponFormulario'
-import CuponValidador from './components/CuponValidador/CuponValidador'
-import styles from './MercadeoPage.module.css'
+import { useState } from "react";
+import CuponActivoCard from "./Cupones/CuponActivoCard/CuponActivoCard";
+import CuponFormulario from "./Cupones/CuponFormulario/CuponFormulario";
+import CuponValidador from "./Cupones/CuponValidador/CuponValidador";
+import styles from "./MercadeoPage.module.css";
 
 function MercadeoPage() {
   const [cuponAplicado, setCuponAplicado] = useState(null)
