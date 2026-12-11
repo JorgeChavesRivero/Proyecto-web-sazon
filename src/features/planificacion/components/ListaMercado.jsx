@@ -8,9 +8,12 @@ export default function ListaMercado({ idPlan }) {
   const { items = [], resumen } = lista;
 
   return (
-    <section className="planificador-tarjeta planificador-bloque" aria-labelledby="mercado-titulo">
+    <section
+      className="planificador-tarjeta planificador-bloque"
+      aria-labelledby="planificador-lista-mercado-titulo"
+    >
       <header className="planificador-encabezado">
-        <h2 id="mercado-titulo">Lista de mercado generada del plan</h2>
+        <h2 id="planificador-lista-mercado-titulo">Lista de mercado generada del plan</h2>
         <button
           type="button"
           className="planificador-btn planificador-btn-generar"
@@ -28,7 +31,7 @@ export default function ListaMercado({ idPlan }) {
       )}
 
       {exito && (
-        <p className="planificador-estado planificador-estado--exito" role="alert">
+        <p className="planificador-estado planificador-estado--exito" role="status">
           {exito}
         </p>
       )}
@@ -37,7 +40,7 @@ export default function ListaMercado({ idPlan }) {
 
       {cargando && items.length === 0 ? (
         <p className="planificador-estado" role="status">
-          Cargando ingredientes del plan...
+          Cargando lista de mercado...
         </p>
       ) : items.length === 0 ? (
         <p className="planificador-estado" role="status">
