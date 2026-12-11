@@ -2,10 +2,29 @@ import { useListaMercado } from '../hooks/useListaMercado';
 import ListaMercadoItem from './ListaMercadoItem';
 import ResumenMercado from './ResumenMercado';
 import '../styles/Mercado.css';
+import '../styles/listaMercado.css';
 
 export default function ListaMercado({ idPlan }) {
-  const { lista, cargando, error, exito, generar, recargar } = useListaMercado(idPlan);
+  const {
+    lista,
+    cargando,
+    error,
+    exito,
+    generar,
+    recargar,
+    cambiarEstadoItem,
+  } = useListaMercado(idPlan);
   const { items = [], resumen } = lista;
+
+  const manejarCambioItem = async (idItem, comprado) => {
+    if (typeof cambiarEstadoItem === 'function') {
+      await cambiarEstadoItem(idItem, comprado);
+      return;
+    }
+    if (typeof recargar === 'function') {
+      await recargar();
+    }
+  };
 
   return (
     <section
@@ -31,7 +50,7 @@ export default function ListaMercado({ idPlan }) {
       )}
 
       {exito && (
-        <p className="planificador-estado planificador-estado--exito" role="status">
+        <p className="planificador-estado planificador-estado--exito" role="alert">
           {exito}
         </p>
       )}
@@ -49,7 +68,11 @@ export default function ListaMercado({ idPlan }) {
       ) : (
         <ul className="planificador-lista planificador-mercado__lista">
           {items.map((item) => (
-            <ListaMercadoItem key={item.id} item={item} onCambiar={recargar} />
+            <ListaMercadoItem
+              key={item.id}
+              item={item}
+              onCambiar={manejarCambioItem}
+            />
           ))}
         </ul>
       )}

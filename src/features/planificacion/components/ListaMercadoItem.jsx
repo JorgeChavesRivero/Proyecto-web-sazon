@@ -1,33 +1,60 @@
-const formatearCantidad = (valor) => new Intl.NumberFormat('es-CO').format(Number(valor) || 0);
-
 export default function ListaMercadoItem({ item, onCambiar }) {
+  const comprado = Boolean(item?.comprado);
+  const enDespensa = Boolean(item?.enDespensa);
+  const nombre = item?.nombre ?? item?.producto ?? 'Ingrediente';
+  const cantidadTexto =
+    item?.cantidadTexto ??
+    [item?.cantidad, item?.unidad, item?.presentacion].filter(Boolean).join(' ');
+  const inputId = `planificador-item-check-${item?.id ?? nombre}`;
+
+  const manejarCambio = (evento) => {
+    if (typeof onCambiar === 'function') {
+      onCambiar(item.id, evento.target.checked);
+    }
+  };
+
   const clasesItem = [
     'planificador-lista-item',
-    item.enDespensa ? 'planificador-lista-item--despensa' : '',
-    item.comprado ? 'planificador-item-comprado' : '',
+    comprado ? 'planificador-item-comprado' : '',
+    enDespensa ? 'planificador-lista-item--despensa' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const clasesTexto = [
+    'planificador-item-etiqueta',
+    comprado ? 'planificador-item-tachado' : '',
   ]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <li className={clasesItem} data-on-cambiar={Boolean(onCambiar)}>
+    <li className={clasesItem} data-on-cambiar="true">
       <div className="planificador-lista-item__info">
-        <strong className={item.comprado ? 'planificador-item-tachado' : ''}>
-          {item.nombre}
-        </strong>
-        <span className="planificador-lista-item__cantidad">
-          {formatearCantidad(item.cantidad)} {item.unidad}
-        </span>
+        <input
+          id={inputId}
+          type="checkbox"
+          className="planificador-item-checkbox"
+          checked={comprado}
+          onChange={manejarCambio}
+          aria-label={`Marcar ${nombre} como comprado`}
+        />
+        <label htmlFor={inputId} className={clasesTexto}>
+          <strong>{nombre}</strong>
+        </label>
+        {cantidadTexto && (
+          <span className="planificador-lista-item__cantidad">{cantidadTexto}</span>
+        )}
       </div>
 
       <span
         className={`planificador-lista-item__estado ${
-          item.enDespensa
+          comprado || enDespensa
             ? 'planificador-lista-item__estado--despensa'
             : 'planificador-lista-item__estado--comprar'
         }`}
       >
-        {item.enDespensa ? 'Ya en despensa' : item.comprado ? 'Comprado' : 'Por comprar'}
+        {comprado ? 'Comprado' : enDespensa ? 'En despensa' : 'Por comprar'}
       </span>
     </li>
   );
