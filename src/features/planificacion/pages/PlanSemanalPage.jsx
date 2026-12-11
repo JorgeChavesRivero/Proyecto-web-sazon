@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import BalanceNutricional from '@/features/planificacion/components/BalanceNutricional';
 import CalendarioSemanal from '@/features/planificacion/components/CalendarioSemanal';
 import CronogramaDiario from '@/features/planificacion/components/CronogramaDiario';
 import EstadoCarga from '@/features/planificacion/components/EstadoCarga';
@@ -43,7 +42,6 @@ export default function PlanSemanalPage() {
         />
       )}
       {plan && vista === 'cronograma' && <CronogramaDiario dias={dias} />}
-      {plan && vista === 'balance' && <BalanceNutricional dias={dias} />}
       {vista === 'historial' && <HistorialPlanes semanaActiva={semana} onCargar={abrirSemana} />}
       {plan && vista === 'mercado' && <ListaMercado idPlan={plan.id} />}
 

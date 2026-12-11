@@ -1,7 +1,6 @@
 const PESTANAS = [
   { id: 'calendario', texto: 'Calendario semanal' },
   { id: 'cronograma', texto: 'Cronograma diario' },
-  { id: 'balance', texto: 'Balance nutricional' },
   { id: 'historial', texto: 'Plantillas y menús' },
   { id: 'mercado', texto: 'Lista de mercado' },
 ];
