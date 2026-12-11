@@ -11,16 +11,16 @@ import { CampanasLista } from '@/features/mercadeo/campana'
 // (agrega aquí solo tus imports)
 
 // ===== IMPORTS · Bloque 4: Cupones (Julian Obando) =====
-import CuponActivoCard from './components/CuponActivoCard/CuponActivoCard'
-import CuponFormulario from './components/CuponFormulario/CuponFormulario'
-import CuponValidador from './components/CuponValidador/CuponValidador'
+import CuponActivoCard from './Cupones/CuponActivoCard/CuponActivoCard'
+import CuponFormulario from './Cupones/CuponFormulario/CuponFormulario'
+import CuponValidador from './Cupones/CuponValidador/CuponValidador'
 
 import styles from './MercadeoPage.module.css'
 
 function MercadeoPage() {
   // ===== ESTADO · Bloque 1: Mis puntos (Andrés Felipe) =====
   // (agrega aquí solo tu estado o hooks)
-  
+
   // ===== ESTADO · Bloque 3: Recompensas (José Javier) =====
   // (agrega aquí solo tu estado o hooks)
 
@@ -36,29 +36,38 @@ function MercadeoPage() {
         <p>Aplica cupones promocionales y consulta su vigencia.</p>
       </header>
 
-      {/* ===== BLOQUE 1: Mis puntos (Andrés Felipe) ===== */}
-      <FidelizacionProvider>
-        <PuntosCard />
-      </FidelizacionProvider>
+      {/* ===== FILA SUPERIOR: Mis puntos + Consultar vigencia + Aplicar cupón + Cupón aplicado ===== */}
+      <div className={styles.filaSuperior}>
+        <FidelizacionProvider>
+          <PuntosCard />
+        </FidelizacionProvider>
+
+        <div className={styles.validadorCompacto}>
+          <CuponValidador onResultadoValidacion={setEstadoValidacion} />
+        </div>
+
+        <div className={styles.cuponFormCompacto}>
+          <CuponFormulario
+            onCuponAplicado={(cupon) => {
+              setCuponAplicado(cupon)
+              setEstadoValidacion(null)
+            }}
+          />
+        </div>
+
+        <div className={styles.cuponActivoCompacto}>
+          <CuponActivoCard
+            cuponExterno={cuponAplicado}
+            estadoValidacion={estadoValidacion}
+          />
+        </div>
+      </div>
 
       {/* ===== BLOQUE 2: Campañas (Jorge Chaves) ===== */}
       <CampanasLista />
 
       {/* ===== BLOQUE 3: Recompensas (José Javier) ===== */}
       {/* (agrega aquí solo tu componente) */}
-
-      {/* ===== BLOQUE 4: Cupones (Julian Obando) ===== */}
-      <CuponActivoCard
-        cuponExterno={cuponAplicado}
-        estadoValidacion={estadoValidacion}
-      />
-      <CuponFormulario
-        onCuponAplicado={(cupon) => {
-          setCuponAplicado(cupon)
-          setEstadoValidacion(null)
-        }}
-      />
-      <CuponValidador onResultadoValidacion={setEstadoValidacion} />
     </section>
   );
 }
