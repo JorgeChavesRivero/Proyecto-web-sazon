@@ -1,15 +1,18 @@
 export default function ListaMercadoItem({ item, onCambiar }) {
-  const comprado = Boolean(item?.comprado);
-  const enDespensa = Boolean(item?.enDespensa);
+  const comprado = Boolean(item?.comprado ?? item?.estado === 'comprado');
+  const enDespensa = Boolean(item?.enDespensa ?? item?.estado === 'despensa');
   const nombre = item?.nombre ?? item?.producto ?? 'Ingrediente';
   const cantidadTexto =
     item?.cantidadTexto ??
-    [item?.cantidad, item?.unidad, item?.presentacion].filter(Boolean).join(' ');
-  const inputId = `planificador-item-check-${item?.id ?? nombre}`;
+    [item?.cantidad, item?.unidad, item?.presentacion]
+      .filter(Boolean)
+      .join(' ');
+  const itemKey = item?.id ?? item?.nombre ?? nombre;
+  const inputId = `planificador-item-check-${String(itemKey).replace(/\s+/g, '-')}`;
 
   const manejarCambio = (evento) => {
     if (typeof onCambiar === 'function') {
-      onCambiar(item.id, evento.target.checked);
+      onCambiar(item?.id, evento.target.checked);
     }
   };
 
@@ -21,7 +24,7 @@ export default function ListaMercadoItem({ item, onCambiar }) {
     .filter(Boolean)
     .join(' ');
 
-  const clasesTexto = [
+  const clasesEtiqueta = [
     'planificador-item-etiqueta',
     comprado ? 'planificador-item-tachado' : '',
   ]
@@ -39,8 +42,18 @@ export default function ListaMercadoItem({ item, onCambiar }) {
           onChange={manejarCambio}
           aria-label={`Marcar ${nombre} como comprado`}
         />
-        <label htmlFor={inputId} className={clasesTexto}>
-          <strong>{nombre}</strong>
+        <label htmlFor={inputId} className={clasesEtiqueta}>
+          <span
+            className={comprado ? 'planificador-item-tachado' : ''}
+            style={comprado ? { textDecoration: 'line-through' } : undefined}
+          >
+            <strong
+              className={comprado ? 'planificador-item-tachado' : ''}
+              style={comprado ? { textDecoration: 'line-through' } : undefined}
+            >
+              {nombre}
+            </strong>
+          </span>
         </label>
         {cantidadTexto && (
           <span className="planificador-lista-item__cantidad">{cantidadTexto}</span>

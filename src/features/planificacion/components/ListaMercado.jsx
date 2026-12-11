@@ -2,7 +2,6 @@ import { useListaMercado } from '../hooks/useListaMercado';
 import ListaMercadoItem from './ListaMercadoItem';
 import ResumenMercado from './ResumenMercado';
 import '../styles/Mercado.css';
-import '../styles/listaMercado.css';
 
 export default function ListaMercado({ idPlan }) {
   const {
@@ -32,7 +31,9 @@ export default function ListaMercado({ idPlan }) {
       aria-labelledby="planificador-lista-mercado-titulo"
     >
       <header className="planificador-encabezado">
-        <h2 id="planificador-lista-mercado-titulo">Lista de mercado generada del plan</h2>
+        <h2 id="planificador-lista-mercado-titulo">
+          Lista de mercado generada del plan
+        </h2>
         <button
           type="button"
           className="planificador-btn planificador-btn-generar"
@@ -63,7 +64,8 @@ export default function ListaMercado({ idPlan }) {
         </p>
       ) : items.length === 0 ? (
         <p className="planificador-estado" role="status">
-          No hay ingredientes por listar. Agrega recetas al calendario y presiona «Generar lista».
+          No hay ingredientes por listar. Agrega recetas al calendario y presiona
+          «Generar lista».
         </p>
       ) : (
         <ul className="planificador-lista planificador-mercado__lista">

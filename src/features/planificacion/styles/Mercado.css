@@ -38,7 +38,6 @@
   opacity: 0.8;
 }
 
-/* Estado: ítem comprado (HU 5.5.1) */
 .planificador-lista-item.planificador-item-comprado {
   background: var(--color-bg-secondary);
   opacity: 0.75;
@@ -66,10 +65,10 @@
   color: var(--color-text);
 }
 
-/* Efecto visual de texto tachado (HU 5.5.1) */
 .planificador-item-tachado,
 .planificador-item-comprado .planificador-item-etiqueta,
 .planificador-item-comprado strong,
+.planificador-lista-item.planificador-item-comprado .planificador-item-etiqueta,
 .planificador-lista-item.planificador-item-comprado strong {
   text-decoration: line-through;
   color: var(--color-text-muted);

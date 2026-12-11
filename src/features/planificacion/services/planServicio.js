@@ -1,13 +1,17 @@
 ﻿import { menus } from '@/features/planificacion/data/menus';
 import { recetas } from '@/features/planificacion/data/recetas';
 import { listaMercadoInicial } from '@/features/planificacion/data/listaMercado';
+import { mercadoServicio } from '@/features/planificacion/services/mercadoServicio';
 import { SIMULATED_LATENCY_MS } from '@/core/api/api.config';
 
 let planes = structuredClone(menus);
-let listaMercado = structuredClone(listaMercadoInicial);
+let listasPorPlan = new Map();
+let listaGeneral = structuredClone(listaMercadoInicial);
 
 const responder = (datos) =>
-  new Promise((resolve) => setTimeout(() => resolve(structuredClone(datos)), SIMULATED_LATENCY_MS));
+  new Promise((resolve) =>
+    setTimeout(() => resolve(structuredClone(datos)), SIMULATED_LATENCY_MS),
+  );
 
 const buscarPlan = (semana) => {
   const plan = planes.find((item) => item.semana === Number(semana));
@@ -15,10 +19,33 @@ const buscarPlan = (semana) => {
   return plan;
 };
 
+const buscarPlanPorId = (idPlan) => {
+  const numeroId = Number(idPlan);
+  return (
+    planes.find((item) => item.id === numeroId || item.semana === numeroId) ??
+    planes[0] ??
+    null
+  );
+};
+
+const construirRespuesta = (idPlan, itemsActuales) => {
+  const plan = buscarPlanPorId(idPlan);
+  const items = structuredClone(itemsActuales ?? []);
+  const resumen = mercadoServicio.resumir(plan, items);
+
+  return {
+    idPlan: plan?.id ?? (Number(idPlan) || 0),
+    plan,
+    items,
+    resumen,
+  };
+};
+
 const guardarAsignaciones = (semana, transformar) => {
   const actual = buscarPlan(semana);
   const nuevo = { ...actual, asignaciones: transformar(actual.asignaciones) };
   planes = planes.map((item) => (item.id === nuevo.id ? nuevo : item));
+  listasPorPlan.delete(nuevo.id);
   return responder(nuevo);
 };
 
@@ -40,7 +67,9 @@ export const planServicio = {
   },
 
   async quitarAsignacion(semana, indice) {
-    return guardarAsignaciones(semana, (lista) => lista.filter((_, i) => i !== indice));
+    return guardarAsignaciones(semana, (lista) =>
+      lista.filter((_, i) => i !== indice),
+    );
   },
 
   async vaciarPlan(semana) {
@@ -65,21 +94,63 @@ export const planServicio = {
     return responder(nuevo);
   },
 
-  async obtenerListaMercado() {
-    return responder(listaMercado);
+  async obtenerListaMercado(idPlan) {
+    const plan = buscarPlanPorId(idPlan);
+    const clavePlan = plan?.id ?? Number(idPlan) ?? 0;
+
+    if (!listasPorPlan.has(clavePlan) && plan) {
+      const consolidados = mercadoServicio.consolidar(plan);
+      listasPorPlan.set(
+        clavePlan,
+        consolidados.length > 0 ? consolidados : structuredClone(listaGeneral),
+      );
+    }
+
+    const items = listasPorPlan.get(clavePlan) ?? listaGeneral;
+    return responder(construirRespuesta(clavePlan, items));
+  },
+
+  async generarListaMercado(idPlan) {
+    const plan = buscarPlanPorId(idPlan);
+    const clavePlan = plan?.id ?? Number(idPlan) ?? 0;
+    const consolidados = plan ? mercadoServicio.consolidar(plan) : [];
+    const itemsNuevos =
+      consolidados.length > 0 ? consolidados : structuredClone(listaGeneral);
+
+    listasPorPlan.set(clavePlan, itemsNuevos);
+    return responder(construirRespuesta(clavePlan, itemsNuevos));
   },
 
   async marcarItemComprado(idItem, estado) {
     if (typeof estado !== 'boolean') {
       throw new Error('El estado de compra debe ser verdadero o falso.');
     }
-    if (!listaMercado.some((item) => item.id === idItem)) {
+
+    let encontrado = false;
+
+    for (const [clavePlan, items] of listasPorPlan.entries()) {
+      if (items.some((item) => item.id === idItem)) {
+        encontrado = true;
+        listasPorPlan.set(
+          clavePlan,
+          items.map((item) =>
+            item.id === idItem ? { ...item, comprado: estado } : item,
+          ),
+        );
+      }
+    }
+
+    if (listaGeneral.some((item) => item.id === idItem)) {
+      encontrado = true;
+      listaGeneral = listaGeneral.map((item) =>
+        item.id === idItem ? { ...item, comprado: estado } : item,
+      );
+    }
+
+    if (!encontrado) {
       throw new Error(`No existe el ítem ${idItem} en la lista de mercado.`);
     }
 
-    listaMercado = listaMercado.map((item) =>
-      item.id === idItem ? { ...item, comprado: estado } : item,
-    );
-    return responder(listaMercado.find((item) => item.id === idItem));
+    return responder({ id: idItem, comprado: estado });
   },
 };

@@ -16,14 +16,15 @@ export const mercadoServicio = {
       );
 
       ingredientesReceta.forEach((ing) => {
-        const existente = acumulados.get(ing.id);
+        const clave = `${plan.id}-${ing.id}`;
+        const existente = acumulados.get(clave);
         if (existente) {
-          existente.cantidad += Number(ing.cantidad);
+          existente.cantidad += Number(ing.cantidad) || 0;
         } else {
-          acumulados.set(ing.id, {
-            id: `${plan.id}-${ing.id}`,
+          acumulados.set(clave, {
+            id: clave,
             nombre: normalizarTexto(ing.nombre),
-            cantidad: Number(ing.cantidad),
+            cantidad: Number(ing.cantidad) || 0,
             unidad: normalizarTexto(ing.unidad),
             enDespensa: idsEnDespensa.has(ing.id),
             comprado: false,
@@ -37,9 +38,11 @@ export const mercadoServicio = {
 
   resumir(plan, items = []) {
     const recetas = plan?.asignaciones?.length ?? 0;
-    const enDespensa = items.filter((item) => item.enDespensa).length;
-    const comprados = items.filter((item) => item.comprado).length;
-    const porComprar = items.filter((item) => !item.enDespensa && !item.comprado).length;
+    const enDespensa = items.filter((item) => Boolean(item.enDespensa)).length;
+    const comprados = items.filter((item) => Boolean(item.comprado)).length;
+    const porComprar = items.filter(
+      (item) => !item.enDespensa && !item.comprado,
+    ).length;
 
     return {
       recetas,

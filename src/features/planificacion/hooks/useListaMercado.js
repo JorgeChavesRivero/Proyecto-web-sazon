@@ -3,59 +3,56 @@ import { mercadoServicio } from '../services/mercadoServicio';
 import { planServicio } from '../services/planServicio';
 
 const conEstadoItem = (items, idItem, comprado) =>
-  items.map((item) => (item.id === idItem ? { ...item, comprado } : item));
+  items.map((item) =>
+    item.id === idItem ? { ...item, comprado: Boolean(comprado) } : item,
+  );
 
 function calcularResumen(plan, items, resumenBase = {}) {
-  if (mercadoServicio && typeof mercadoServicio.resumir === 'function' && plan) {
+  if (mercadoServicio && typeof mercadoServicio.resumir === 'function') {
     return mercadoServicio.resumir(plan, items);
   }
 
   const comprados = items.filter((item) => Boolean(item.comprado)).length;
-  const porComprar = items.filter((item) => !item.comprado).length;
+  const enDespensa = items.filter((item) => Boolean(item.enDespensa)).length;
+  const porComprar = items.filter(
+    (item) => !item.enDespensa && !item.comprado,
+  ).length;
 
   return {
     recetas: resumenBase.recetas ?? 0,
-    enDespensa: resumenBase.enDespensa ?? 0,
+    enDespensa,
     porComprar,
     comprados,
   };
 }
 
-async function consultarListaDesdeServicio(idPlan) {
-  if (typeof planServicio.obtenerListaMercado === 'function') {
-    const datos = await planServicio.obtenerListaMercado(idPlan);
-    if (Array.isArray(datos)) {
-      return {
-        idPlan: Number(idPlan) || 0,
-        items: datos,
-        resumen: calcularResumen(null, datos),
-      };
-    }
+function normalizarDatosLista(datos, idPlan) {
+  if (Array.isArray(datos)) {
     return {
-      idPlan: datos?.idPlan ?? (Number(idPlan) || 0),
-      items: datos?.items ?? [],
-      resumen: datos?.resumen ?? calcularResumen(null, datos?.items ?? []),
+      idPlan: Number(idPlan) || 0,
+      plan: null,
+      items: datos,
+      resumen: calcularResumen(null, datos),
     };
   }
 
-  const planes = await planServicio.listarTodos();
-  const plan = planes.find((item) => item.id === Number(idPlan));
-  if (!plan) throw new Error(`No existe el plan ${idPlan}.`);
-
-  const items = mercadoServicio.consolidar(plan);
+  const items = datos?.items ?? [];
+  const plan = datos?.plan ?? null;
   return {
-    idPlan: plan.id,
+    idPlan: datos?.idPlan ?? (Number(idPlan) || 0),
+    plan,
     items,
-    resumen: mercadoServicio.resumir(plan, items),
+    resumen: datos?.resumen ?? calcularResumen(plan, items),
   };
 }
 
 export function useListaMercado(idPlan) {
+  const idEfectivo = idPlan || 1;
   const [resultado, setResultado] = useState({
     idPlan: null,
     plan: null,
     lista: {
-      idPlan: Number(idPlan) || 0,
+      idPlan: Number(idEfectivo) || 0,
       items: [],
       resumen: { recetas: 0, enDespensa: 0, porComprar: 0, comprados: 0 },
     },
@@ -66,25 +63,29 @@ export function useListaMercado(idPlan) {
   const [exito, setExito] = useState(null);
 
   useEffect(() => {
-    if (!idPlan) return;
     let activo = true;
 
     const cargar = async () => {
       try {
-        const datos = await consultarListaDesdeServicio(idPlan);
+        const datosRaw = await planServicio.obtenerListaMercado(idEfectivo);
+        const datos = normalizarDatosLista(datosRaw, idEfectivo);
         if (activo) {
-          setResultado((previo) => ({
-            ...previo,
-            idPlan,
-            lista: datos,
+          setResultado({
+            idPlan: idEfectivo,
+            plan: datos.plan,
+            lista: {
+              idPlan: datos.idPlan,
+              items: datos.items,
+              resumen: datos.resumen,
+            },
             error: null,
-          }));
+          });
         }
       } catch (err) {
         if (activo) {
           setResultado((previo) => ({
             ...previo,
-            idPlan,
+            idPlan: idEfectivo,
             error: err.message || 'No se pudo cargar la lista de mercado.',
           }));
         }
@@ -95,92 +96,124 @@ export function useListaMercado(idPlan) {
     return () => {
       activo = false;
     };
-  }, [idPlan]);
+  }, [idEfectivo]);
 
   const recargar = useCallback(async () => {
-    if (!idPlan) return;
     setProcesando(true);
     setErrorAccion(null);
     try {
-      const datos = await consultarListaDesdeServicio(idPlan);
-      setResultado((previo) => ({
-        ...previo,
-        idPlan,
-        lista: datos,
+      const datosRaw = await planServicio.obtenerListaMercado(idEfectivo);
+      const datos = normalizarDatosLista(datosRaw, idEfectivo);
+      setResultado({
+        idPlan: idEfectivo,
+        plan: datos.plan,
+        lista: {
+          idPlan: datos.idPlan,
+          items: datos.items,
+          resumen: datos.resumen,
+        },
         error: null,
-      }));
+      });
     } catch (err) {
-      setErrorAccion(err.message || 'No se pudo actualizar la lista de mercado.');
+      setErrorAccion(
+        err.message || 'No se pudo actualizar la lista de mercado.',
+      );
     } finally {
       setProcesando(false);
     }
-  }, [idPlan]);
+  }, [idEfectivo]);
 
-  const generar = async () => {
-    if (!idPlan) return;
+  const generar = useCallback(async () => {
     setProcesando(true);
     setErrorAccion(null);
     setExito(null);
     try {
-      const datos = await consultarListaDesdeServicio(idPlan);
-      setResultado((previo) => ({
-        ...previo,
-        idPlan,
-        lista: datos,
+      const datosRaw =
+        typeof planServicio.generarListaMercado === 'function'
+          ? await planServicio.generarListaMercado(idEfectivo)
+          : await planServicio.obtenerListaMercado(idEfectivo);
+      const datos = normalizarDatosLista(datosRaw, idEfectivo);
+
+      setResultado({
+        idPlan: idEfectivo,
+        plan: datos.plan,
+        lista: {
+          idPlan: datos.idPlan,
+          items: datos.items,
+          resumen: datos.resumen,
+        },
         error: null,
-      }));
+      });
+
       const formateador = new Intl.NumberFormat('es-CO');
       setExito(
         `Lista generada: ${formateador.format(datos.resumen.porComprar)} ítems por comprar de ${formateador.format(datos.resumen.recetas)} recetas del plan.`,
       );
     } catch (err) {
-      setErrorAccion(err.message || 'Ocurrió un error al generar la lista de mercado.');
+      setErrorAccion(
+        err.message || 'Ocurrió un error al generar la lista de mercado.',
+      );
     } finally {
       setProcesando(false);
     }
-  };
+  }, [idEfectivo]);
 
-  const cambiarEstadoItem = useCallback(
-    async (idItem, comprado) => {
-      setErrorAccion(null);
+  const cambiarEstadoItem = useCallback(async (idItem, comprado) => {
+    setErrorAccion(null);
 
+    setResultado((previo) => {
+      const itemsActualizados = conEstadoItem(
+        previo.lista.items,
+        idItem,
+        comprado,
+      );
+      return {
+        ...previo,
+        lista: {
+          ...previo.lista,
+          items: itemsActualizados,
+          resumen: calcularResumen(
+            previo.plan,
+            itemsActualizados,
+            previo.lista.resumen,
+          ),
+        },
+      };
+    });
+
+    if (typeof planServicio.marcarItemComprado !== 'function') {
+      return;
+    }
+
+    try {
+      await planServicio.marcarItemComprado(idItem, Boolean(comprado));
+    } catch (err) {
       setResultado((previo) => {
-        const itemsActualizados = conEstadoItem(previo.lista.items, idItem, comprado);
+        const itemsRevertidos = conEstadoItem(
+          previo.lista.items,
+          idItem,
+          !comprado,
+        );
         return {
           ...previo,
           lista: {
             ...previo.lista,
-            items: itemsActualizados,
-            resumen: calcularResumen(previo.plan, itemsActualizados, previo.lista.resumen),
+            items: itemsRevertidos,
+            resumen: calcularResumen(
+              previo.plan,
+              itemsRevertidos,
+              previo.lista.resumen,
+            ),
           },
         };
       });
+      setErrorAccion(
+        err.message || 'No se pudo actualizar el ítem. Inténtalo de nuevo.',
+      );
+    }
+  }, []);
 
-      if (typeof planServicio.marcarItemComprado !== 'function') {
-        return;
-      }
-
-      try {
-        await planServicio.marcarItemComprado(idItem, comprado);
-      } catch (err) {
-        setResultado((previo) => {
-          const itemsRevertidos = conEstadoItem(previo.lista.items, idItem, !comprado);
-          return {
-            ...previo,
-            lista: {
-              ...previo.lista,
-              items: itemsRevertidos,
-              resumen: calcularResumen(previo.plan, itemsRevertidos, previo.lista.resumen),
-            },
-          };
-        });
-        setErrorAccion(err.message || 'No se pudo actualizar el ítem. Inténtalo de nuevo.');
-      }
-    },
-    [],
-  );
-
-  const cargandoInicial = Boolean(idPlan) && resultado.idPlan !== idPlan;
+  const cargandoInicial = resultado.idPlan !== idEfectivo;
 
   return {
     lista: resultado.lista,
