@@ -9,6 +9,7 @@ import { CampanasLista } from '@/features/mercadeo/campana'
 
 // ===== IMPORTS · Bloque 3: Recompensas (José Javier) =====
 // (agrega aquí solo tus imports)
+import CatalogoRecompensas from './components/CatalogoRecompensas'
 
 // ===== IMPORTS · Bloque 4: Cupones (Julian Obando) =====
 import CuponActivoCard from './components/CuponActivoCard/CuponActivoCard'
@@ -16,6 +17,7 @@ import CuponFormulario from './components/CuponFormulario/CuponFormulario'
 import CuponValidador from './components/CuponValidador/CuponValidador'
 
 import styles from './MercadeoPage.module.css'
+import CatalogoRecompensas from './components/CatalogoRecompensas'
 
 function MercadeoPage() {
   // ===== ESTADO · Bloque 1: Mis puntos (Andrés Felipe) =====
@@ -46,6 +48,7 @@ function MercadeoPage() {
 
       {/* ===== BLOQUE 3: Recompensas (José Javier) ===== */}
       {/* (agrega aquí solo tu componente) */}
+      <CatalogoRecompensas />
 
       {/* ===== BLOQUE 4: Cupones (Julian Obando) ===== */}
       <CuponActivoCard
