@@ -66,45 +66,39 @@ export const mercadeoService = {
     }
   },
 
-  async validarCodigo(codigo) {
-    const codigoNormalizado = String(codigo ?? '').trim().toUpperCase()
-
+   async canjearRecompensa(idRecompensa) {
+    await simularLatencia(500);
+    const recompensa = RECOMPENSAS_MOCK.find((item) => item.id === idRecompensa);
+    if (!recompensa) {
+      throw new Error('La recompensa solicitada no existe.');
+    }
+    return recompensa;
+  },
+  async obtenerCuponActivo() {
     try {
-      const { data } = await axiosClient.post('/mercadeo/cupones/validar', {
-        codigoCupon: codigoNormalizado,
-      })
-      return {
-        ...data,
-        codigoCupon: data.codigoCupon || codigoNormalizado,
-      }
+      const { data } = await api.get('/mercadeo/cupon-activo');
+      return data;
     } catch {
-      const cupon = CUPONES_MOCK[codigoNormalizado]
-
-      if (!cupon) {
-        return {
-          codigoCupon: codigoNormalizado,
-          vigente: false,
-          estado: 'Expirado',
-          mensaje: `El código "${codigoNormalizado}" no existe o ya no está vigente.`,
-        }
-      }
-
+      return cuponActivoActual;
+    }
+  },
+  async validarCodigo(codigo) {
+    await simularLatencia(300);
+    const codigoNormalizado = codigo.trim().toUpperCase();
+    const cupon = CUPONES_MOCK[codigoNormalizado];
+    if (!cupon) {
       return {
-        ...cupon,
-        mensaje: cupon.vigente
-          ? `Cupón ${cupon.codigoCupon} verificado: ${cupon.descripcion}.`
-          : `El cupón ${cupon.codigoCupon} se encuentra expirado.`,
-      }
+        codigoCupon: codigoNormalizado,
+        vigente: false,
+        estado: 'Expirado',
+        mensaje: `El código "${codigoNormalizado}" no existe o ya no está vigente.`,
+      };
     }
+    return {
+      codigoCupon: codigoNormalizado,
+      vigente: cupon.vigente,
+      estado: cupon.vigente ? 'Vigente' : 'Expirado',
+      mensaje: `Cupón verificado.`,
+    };
   },
-
-  async getCampanas(params = {}) {
-    try {
-      const response = await axiosClient.get('/mercadeo/campanas', { params })
-      return response.data
-    } catch (error) {
-      console.error('Error consultando campañas', error)
-      throw error
-    }
-  },
-}
+};
